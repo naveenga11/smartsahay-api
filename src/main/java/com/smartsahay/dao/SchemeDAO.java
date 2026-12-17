@@ -68,14 +68,37 @@ public class SchemeDAO {
                 return null;
             }
             int id = scheme.getId();
-            scheme.setBenefits(loadList(con,
-                    "SELECT benefit FROM scheme_benefits WHERE scheme_id = ? ORDER BY sort_order", id));
-            scheme.setEligibility(loadList(con,
-                    "SELECT criteria FROM scheme_eligibility WHERE scheme_id = ? ORDER BY sort_order", id));
-            scheme.setDocuments(loadList(con,
-                    "SELECT document FROM scheme_documents WHERE scheme_id = ? ORDER BY id", id));
-            scheme.setSteps(loadList(con,
-                    "SELECT instruction FROM scheme_steps WHERE scheme_id = ? ORDER BY step_no", id));
+            if (lang != null) {
+                scheme.setBenefits(loadTranslatedList(con,
+                        "SELECT COALESCE(t.benefit, b.benefit) " +
+                        "FROM scheme_benefits b " +
+                        "LEFT JOIN scheme_benefit_translations t ON t.benefit_id = b.id AND t.lang = ? " +
+                        "WHERE b.scheme_id = ? ORDER BY b.sort_order", lang, id));
+                scheme.setEligibility(loadTranslatedList(con,
+                        "SELECT COALESCE(t.criteria, e.criteria) " +
+                        "FROM scheme_eligibility e " +
+                        "LEFT JOIN scheme_eligibility_translations t ON t.eligibility_id = e.id AND t.lang = ? " +
+                        "WHERE e.scheme_id = ? ORDER BY e.sort_order", lang, id));
+                scheme.setDocuments(loadTranslatedList(con,
+                        "SELECT COALESCE(t.document, d.document) " +
+                        "FROM scheme_documents d " +
+                        "LEFT JOIN scheme_document_translations t ON t.document_id = d.id AND t.lang = ? " +
+                        "WHERE d.scheme_id = ? ORDER BY d.id", lang, id));
+                scheme.setSteps(loadTranslatedList(con,
+                        "SELECT COALESCE(t.instruction, s.instruction) " +
+                        "FROM scheme_steps s " +
+                        "LEFT JOIN scheme_step_translations t ON t.step_id = s.id AND t.lang = ? " +
+                        "WHERE s.scheme_id = ? ORDER BY s.step_no", lang, id));
+            } else {
+                scheme.setBenefits(loadList(con,
+                        "SELECT benefit FROM scheme_benefits WHERE scheme_id = ? ORDER BY sort_order", id));
+                scheme.setEligibility(loadList(con,
+                        "SELECT criteria FROM scheme_eligibility WHERE scheme_id = ? ORDER BY sort_order", id));
+                scheme.setDocuments(loadList(con,
+                        "SELECT document FROM scheme_documents WHERE scheme_id = ? ORDER BY id", id));
+                scheme.setSteps(loadList(con,
+                        "SELECT instruction FROM scheme_steps WHERE scheme_id = ? ORDER BY step_no", id));
+            }
             applyTranslations(con, List.of(scheme), lang);
             return scheme;
         }
@@ -108,6 +131,21 @@ public class SchemeDAO {
         List<String> out = new ArrayList<>();
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, schemeId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    out.add(rs.getString(1));
+                }
+            }
+        }
+        return out;
+    }
+
+    // lang-aware variant: sql must have lang as param 1, schemeId as param 2
+    private List<String> loadTranslatedList(Connection con, String sql, String lang, int schemeId) throws SQLException {
+        List<String> out = new ArrayList<>();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, lang);
+            ps.setInt(2, schemeId);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     out.add(rs.getString(1));
