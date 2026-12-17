@@ -5,16 +5,51 @@ import { useLanguage } from '../context/LanguageContext';
 import LoadingSpinner from '../components/LoadingSpinner';
 import './Eligibility.css';
 
-const CATEGORIES = ['GENERAL', 'SC', 'ST', 'OBC', 'MINORITY'];
+const CATEGORIES = [
+  { value: 'GENERAL',  key: 'catGeneral' },
+  { value: 'SC',       key: 'catSC' },
+  { value: 'ST',       key: 'catST' },
+  { value: 'OBC',      key: 'catOBC' },
+  { value: 'MINORITY', key: 'catMinority' },
+];
 
 const INDIAN_STATES = [
-  'Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat',
-  'Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh',
-  'Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab',
-  'Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh',
-  'Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh',
-  'Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir',
-  'Ladakh','Lakshadweep','Puducherry',
+  { value: 'Andhra Pradesh',                          key: 'stateAndhraPradesh' },
+  { value: 'Arunachal Pradesh',                       key: 'stateArunachalPradesh' },
+  { value: 'Assam',                                   key: 'stateAssam' },
+  { value: 'Bihar',                                   key: 'stateBihar' },
+  { value: 'Chhattisgarh',                            key: 'stateChhattisgarh' },
+  { value: 'Goa',                                     key: 'stateGoa' },
+  { value: 'Gujarat',                                 key: 'stateGujarat' },
+  { value: 'Haryana',                                 key: 'stateHaryana' },
+  { value: 'Himachal Pradesh',                        key: 'stateHimachalPradesh' },
+  { value: 'Jharkhand',                               key: 'stateJharkhand' },
+  { value: 'Karnataka',                               key: 'karnataka' },
+  { value: 'Kerala',                                  key: 'stateKerala' },
+  { value: 'Madhya Pradesh',                          key: 'stateMadhyaPradesh' },
+  { value: 'Maharashtra',                             key: 'stateMaharashtra' },
+  { value: 'Manipur',                                 key: 'stateManipur' },
+  { value: 'Meghalaya',                               key: 'stateMeghalaya' },
+  { value: 'Mizoram',                                 key: 'stateMizoram' },
+  { value: 'Nagaland',                                key: 'stateNagaland' },
+  { value: 'Odisha',                                  key: 'stateOdisha' },
+  { value: 'Punjab',                                  key: 'statePunjab' },
+  { value: 'Rajasthan',                               key: 'stateRajasthan' },
+  { value: 'Sikkim',                                  key: 'stateSikkim' },
+  { value: 'Tamil Nadu',                              key: 'stateTamilNadu' },
+  { value: 'Telangana',                               key: 'stateTelangana' },
+  { value: 'Tripura',                                 key: 'stateTripura' },
+  { value: 'Uttar Pradesh',                           key: 'stateUttarPradesh' },
+  { value: 'Uttarakhand',                             key: 'stateUttarakhand' },
+  { value: 'West Bengal',                             key: 'stateWestBengal' },
+  { value: 'Andaman and Nicobar Islands',             key: 'stateAndamanNicobar' },
+  { value: 'Chandigarh',                              key: 'stateChandigarh' },
+  { value: 'Dadra and Nagar Haveli and Daman and Diu', key: 'stateDadraHaveli' },
+  { value: 'Delhi',                                   key: 'stateDelhi' },
+  { value: 'Jammu and Kashmir',                       key: 'stateJammuKashmir' },
+  { value: 'Ladakh',                                  key: 'stateLadakh' },
+  { value: 'Lakshadweep',                             key: 'stateLakshadweep' },
+  { value: 'Puducherry',                              key: 'statePuducherry' },
 ];
 
 const INITIAL = {
@@ -133,7 +168,7 @@ export default function Eligibility() {
                 <select id="state" value={form.state} onChange={e => set('state', e.target.value)}>
                   <option value="">{t('selectStatePrompt')}</option>
                   {INDIAN_STATES.map(s => (
-                      <option key={s} value={s}>{s === 'Karnataka' ? t('karnataka') : s}</option>
+                      <option key={s.value} value={s.value}>{t(s.key)}</option>
                   ))}
                 </select>
                 {errors.state && <p className="field-error">{errors.state}</p>}
@@ -144,7 +179,7 @@ export default function Eligibility() {
                 <label className="form-label" htmlFor="category">{t('categoryLabel')} <span className="required">*</span></label>
                 <select id="category" value={form.category} onChange={e => set('category', e.target.value)}>
                   <option value="">{t('selectCategoryPrompt')}</option>
-                  {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                  {CATEGORIES.map(c => <option key={c.value} value={c.value}>{t(c.key)}</option>)}
                 </select>
                 {errors.category && <p className="field-error">{errors.category}</p>}
               </div>

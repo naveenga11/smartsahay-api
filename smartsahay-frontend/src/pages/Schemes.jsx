@@ -8,12 +8,21 @@ import ErrorMessage from '../components/ErrorMessage';
 import './Schemes.css';
 
 const CATEGORIES = [
-  'Financial Assistance', 'Crop Insurance', 'Agricultural Credit',
-  'Irrigation Subsidy', 'Equipment Subsidy', 'Organic Farming',
-  'Renewable Energy', 'Sustainable Farming', 'Agricultural Extension',
-  'Natural Farming', 'Education', 'Crop Promotion',
-  'Irrigation and Infrastructure', 'Irrigation',
-  'Agricultural Infrastructure & Promotion',
+  { value: 'Financial Assistance',                    key: 'catFinancialAssistance' },
+  { value: 'Crop Insurance',                          key: 'catCropInsurance' },
+  { value: 'Agricultural Credit',                     key: 'catAgriCredit' },
+  { value: 'Irrigation Subsidy',                      key: 'catIrrigationSubsidy' },
+  { value: 'Equipment Subsidy',                       key: 'catEquipmentSubsidy' },
+  { value: 'Organic Farming',                         key: 'catOrganicFarming' },
+  { value: 'Renewable Energy',                        key: 'catRenewableEnergy' },
+  { value: 'Sustainable Farming',                     key: 'catSustainableFarming' },
+  { value: 'Agricultural Extension',                  key: 'catAgriculturalExtension' },
+  { value: 'Natural Farming',                         key: 'catNaturalFarming' },
+  { value: 'Education',                               key: 'catEducation' },
+  { value: 'Crop Promotion',                          key: 'catCropPromotion' },
+  { value: 'Irrigation and Infrastructure',           key: 'catIrrigationAndInfrastructure' },
+  { value: 'Irrigation',                              key: 'catIrrigation' },
+  { value: 'Agricultural Infrastructure & Promotion', key: 'catAgriInfraPromotion' },
 ];
 
 const STATES = ['All India', 'Karnataka'];
@@ -109,7 +118,7 @@ export default function Schemes() {
               aria-label={t('allCategories')}
           >
             <option value="">{t('allCategories')}</option>
-            {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+            {CATEGORIES.map(c => <option key={c.value} value={c.value}>{t(c.key)}</option>)}
           </select>
 
           <select
