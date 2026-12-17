@@ -8,12 +8,21 @@ import './SchemeForm.css';
 const LEVELS      = ['Central', 'State'];
 const MODES       = ['Online', 'Offline', 'Both'];
 const CATEGORIES  = [
-  'Financial Assistance', 'Crop Insurance', 'Agricultural Credit',
-  'Irrigation Subsidy', 'Equipment Subsidy', 'Organic Farming',
-  'Renewable Energy', 'Sustainable Farming', 'Agricultural Extension',
-  'Natural Farming', 'Education', 'Crop Promotion',
-  'Irrigation and Infrastructure', 'Irrigation',
-  'Agricultural Infrastructure & Promotion',
+  { value: 'Financial Assistance',                    key: 'catFinancialAssistance' },
+  { value: 'Crop Insurance',                          key: 'catCropInsurance' },
+  { value: 'Agricultural Credit',                     key: 'catAgriCredit' },
+  { value: 'Irrigation Subsidy',                      key: 'catIrrigationSubsidy' },
+  { value: 'Equipment Subsidy',                       key: 'catEquipmentSubsidy' },
+  { value: 'Organic Farming',                         key: 'catOrganicFarming' },
+  { value: 'Renewable Energy',                        key: 'catRenewableEnergy' },
+  { value: 'Sustainable Farming',                     key: 'catSustainableFarming' },
+  { value: 'Agricultural Extension',                  key: 'catAgriculturalExtension' },
+  { value: 'Natural Farming',                         key: 'catNaturalFarming' },
+  { value: 'Education',                               key: 'catEducation' },
+  { value: 'Crop Promotion',                          key: 'catCropPromotion' },
+  { value: 'Irrigation and Infrastructure',           key: 'catIrrigationAndInfrastructure' },
+  { value: 'Irrigation',                              key: 'catIrrigation' },
+  { value: 'Agricultural Infrastructure & Promotion', key: 'catAgriInfraPromotion' },
 ];
 
 const EMPTY_RULES = {
@@ -216,9 +225,9 @@ export default function SchemeForm() {
 
             <div className="sf-row">
               <Field label={t('categoryFormLabel')} error={errors.category}>
-                <input list="category-list" value={form.category} onChange={e => set('category', e.target.value)} placeholder="e.g. Financial Assistance" />
+                <input list="category-list" value={form.category} onChange={e => set('category', e.target.value)} placeholder={t('catFinancialAssistance')} />
                 <datalist id="category-list">
-                  {CATEGORIES.map(c => <option key={c} value={c} />)}
+                  {CATEGORIES.map(c => <option key={c.value} value={c.value}>{t(c.key)}</option>)}
                 </datalist>
               </Field>
 
